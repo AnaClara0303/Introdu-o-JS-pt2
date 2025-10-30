@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Site Interativo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1 id="titulo">Versículos Diários</h1>
+    
+    <div class="versiculo-container">
+      <p id="conteudo" class="versiculo-texto"></p>
+    </div>
+
+    <div class="controles">
+      <button id="btnTexto">Próximo Versículo</button>
+      
+      <div class="cores-controle">
+        <label for="corFundo">Cor de fundo:</label>
+        <input type="color" id="corFundo" />
+        <label for="corTexto">Cor do texto:</label>
+        <input type="color" id="corTexto" />
+        <button id="btnCor">Aplicar cores</button>
+      </div>
+      
+      <div class="animacao-controle">
+        <button id="btnPastel">Modo Pastel</button>
+        <button id="btnEscuro">Modo Escuro</button>
+      </div>
+    </div>
+
+    <!-- Área da mensagem motivacional -->
+    <div class="mensagem-container">
+      <p id="mensagem" class="mensagem-texto" aria-live="polite"></p>
+      <button id="btnMensagem">Mostrar mensagem motivacional</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

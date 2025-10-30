@@ -1,0 +1,173 @@
+body {
+  font-family: Arial, sans-serif;
+  color: #222;
+  margin: 0;
+  padding: 0;
+  transition: background-color 2s ease;
+}
+
+/* Vinheta (vignette) no fundo: pseudo-elemento que escurece as bordas */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0; /* top:0; right:0; bottom:0; left:0; */
+  pointer-events: none; /* não bloqueia cliques */
+  background: radial-gradient(ellipse at center, rgba(0,0,0,0) 40%, rgba(0,0,0,0.35) 100%);
+  mix-blend-mode: multiply;
+  transition: opacity 1s ease, background 1s ease;
+  z-index: 0;
+}
+
+/* classes para ajustar intensidade da vinheta */
+.vinheta-suave::before {
+  background: radial-gradient(ellipse at center, rgba(0,0,0,0) 45%, rgba(0,0,0,0.18) 100%);
+}
+
+.vinheta-normal::before {
+  background: radial-gradient(ellipse at center, rgba(0,0,0,0) 40%, rgba(0,0,0,0.35) 100%);
+}
+
+.vinheta-forte::before {
+  background: radial-gradient(ellipse at center, rgba(0,0,0,0) 30%, rgba(0,0,0,0.6) 100%);
+}
+
+/* Forçar que o container fique acima da vinheta */
+.container { z-index: 1; position: relative; }
+
+.container {
+  max-width: 600px;
+  margin: 50px auto;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  text-align: center;
+}
+
+.versiculo-container {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 20px;
+  border-radius: 8px;
+  margin: 20px auto;
+  max-width: 500px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+}
+
+.versiculo-texto {
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+  margin: 0;
+  padding: 10px;
+  font-size: 1.1em;
+  line-height: 1.4;
+  color: #333;
+}
+
+.versiculo-texto.fade-out {
+  opacity: 0;
+  transform: scale(0.95);
+}
+
+.versiculo-texto.fade-in {
+  opacity: 1;
+  transform: scale(1);
+}
+
+@keyframes float-and-glow {
+  0% {
+    transform: translateY(0px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1),
+                0 0 20px rgba(255, 255, 255, 0.7);
+  }
+  25% {
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15),
+                0 0 30px rgba(255, 255, 255, 0.9);
+  }
+  50% {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 25px rgba(0, 0, 0, 0.15),
+                0 0 20px rgba(255, 255, 255, 0.7);
+  }
+  75% {
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15),
+                0 0 30px rgba(255, 255, 255, 0.9);
+  }
+  100% {
+    transform: translateY(0px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1),
+                0 0 20px rgba(255, 255, 255, 0.7);
+  }
+}
+
+.versiculo-container {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 20px;
+  border-radius: 20px;
+  margin: 20px auto;
+  max-width: 500px;
+  position: relative;
+  animation: float-and-glow 4s ease-in-out infinite;
+}
+
+/* Adiciona a ponta do balão */
+.versiculo-container:after {
+  content: '';
+  position: absolute;
+  bottom: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 15px 15px 0;
+  border-style: solid;
+  border-color: rgba(255, 255, 255, 0.95) transparent transparent transparent;
+}
+
+.controles {
+  margin-top: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+}
+
+.cores-controle, .animacao-controle {
+  margin: 10px 0;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+button {
+  margin-left: 10px;
+  padding: 5px 10px;
+  cursor: pointer;
+  border: none;
+  background: #007bff;
+  color: white;
+  border-radius: 4px;
+}
+
+button:hover {
+  background: #0056b3;
+}
+
+.mensagem-container {
+  margin-top: 20px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.mensagem-texto {
+  background: rgba(255,255,255,0.85);
+  padding: 10px 14px;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  min-width: 220px;
+  max-width: 420px;
+  text-align: center;
+}
